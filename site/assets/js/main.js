@@ -233,8 +233,7 @@
   }
 
   /* ---------- training platform link (waiting for the real URL) ---------- */
-  var trainLink = document.querySelector('[data-training-link]');
-  if (trainLink) {
-    trainLink.addEventListener('click', function (e) { e.preventDefault(); });
-  }
+  document.querySelectorAll('[data-training-link]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); });
+  });
 })();

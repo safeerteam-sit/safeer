@@ -13,6 +13,7 @@ safeer-repo/
 │  ├─ index.html             home
 │  ├─ services/index.html    the two pillars in full (six marketing, three institutional)
 │  ├─ work/index.html        figures, three sector cases, two quotes
+│  ├─ training/index.html    the AI programme: facts, five sessions, tools, project, fee
 │  ├─ about/index.html       the company, its facts, the founder
 │  ├─ faq/index.html         six questions + a short contact card
 │  ├─ contact/index.html     the consultation form and direct details
@@ -38,9 +39,10 @@ Every page carries the same header, footer and script tags; the nav marks the cu
 
 | Page | URL | What is on it |
 | --- | --- | --- |
-| Home | `/` | Hero, the two pillars as a summary with a chip row of all nine services, the method, the figures and two cases, the training pointer |
+| Home | `/` | Hero, the two pillars as a summary with a chip row of all nine services, the method, the figures and two cases, the training section (programme, hours, fee, link to `/training/`) |
 | Solutions | `/services/` | The two pillars in full: six marketing services, three institutional development services, a link to the method |
 | Work | `/work/` | The figures band, three sector case cards, two anonymous quotes, both labelled as provisional |
+| Training | `/training/` | The programme in figures (15 hours, five sessions of three, online or in person, graduation project, fee 9,000 EGP in Egypt), the five sessions with their tools, the nine tools, who it is for, the project, the fee panel with the two actions |
 | About | `/about/` | The company in two paragraphs, its facts (registration, office, markets, hours), the founder card, the two pillars with links |
 | FAQ | `/faq/` | Six questions beside a short "still have questions" card |
 | Contact | `/contact/` | The consultation form, email, phone, office address, working hours |
@@ -79,13 +81,19 @@ nobody mistakes them for verified data:
 - **The three case cards** describe sectors, never named clients, and carry no measured result:
   retail, services, education. Replace them with real case studies once clients approve.
 - **The two quotes** are anonymous and labelled as illustrative («أقوال توضيحية بلا أسماء»).
-- **The training link** is inert: the button is disabled and the note «رابط المنصة يُضاف هنا» sits
-  beside it. Add the platform URL to `href` on `[data-training-link]` and delete the note and the
-  `aria-disabled`.
+- **The training platform link** is inert on both the home page and `/training/`: the button is
+  disabled and the note «رابط المنصة يُضاف هنا» sits beside it. Add the platform URL to `href` on
+  every `[data-training-link]` and delete the notes and the `aria-disabled` attributes.
 - **The consultation form** is not connected to anything. It never claims a request was sent: on
   submit it says plainly that it is not wired yet and points at the email address. Wire it to the
   dashboard or a form service, then change `contact.note` / `contact.sent`.
 - **No client logos** are shown, and none should be added until the company has written permission.
+
+The training programme is not placeholder: the name, the 15 hours over five sessions, the tools
+named per session, the graduation project, the delivery formats and the 9,000 EGP fee came from the
+owner. The five session titles and their one-line descriptions are our structuring of his tool list,
+not titles he supplied — rename them freely. No price is shown for Saudi Arabia or the UAE, because
+none was given.
 
 Facts that *are* sourced: the company is an Egyptian company registered with the Ministry of Trade,
 its office is on Dokki Street, Dokki, Giza, its phone is +20 114 976 6955 and its email is

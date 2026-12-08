@@ -1084,3 +1084,46 @@ html[dir="rtl"] .field select{background-position:18px 55%,23px 55%}
   .faq-wrap--wide{grid-template-columns:1fr}
   .faq-side{padding:24px 20px}
 }
+
+/* ==========================================================================
+   TRAINING PROGRAMME — the fee/facts panel and the session list
+   ========================================================================== */
+.facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fact3{padding:22px 24px;border-radius:var(--r-lg);border:1px solid var(--line);background:color-mix(in srgb, var(--fg) 3%, transparent)}
+.fact3 span{display:block;font-size:11.5px;color:var(--muted-2);letter-spacing:.06em}
+.fact3 b{display:block;margin-top:8px;font-family:var(--font-head);font-size:17px;font-weight:700;line-height:1.5}
+
+.syll{display:grid;gap:0;margin-top:8px}
+.syll__item{display:grid;grid-template-columns:56px 1fr auto;gap:22px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.syll__item:last-child{border-bottom:1px solid var(--line)}
+.syll__num{font-size:12px;color:var(--violet-soft);letter-spacing:.14em;padding-top:6px}
+.syll h3{font-size:18.5px;margin:0 0 8px;line-height:1.5}
+.syll p{color:var(--muted);font-size:15px;max-width:62ch}
+.syll__h{font-size:12.5px;color:var(--muted-2);white-space:nowrap;padding-top:6px}
+.syll .chips{margin-top:14px;gap:8px}
+.syll .chip{font-size:12.5px;padding:6px 13px}
+
+.aud{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;margin-top:26px}
+.aud li{position:relative;padding-inline-start:20px;font-size:15.5px;color:var(--muted)}
+.aud li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:8px;height:8px;border-radius:2px;background:var(--grad)}
+
+.price3{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;padding:40px 42px}
+.price3 p{color:var(--muted)}
+.price3__side{display:grid;gap:12px;justify-items:start}
+.price3__num{font-family:var(--font-head);font-size:clamp(30px,4vw,42px);font-weight:900;line-height:1.2}
+
+.train2__facts{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:24px}
+.train2__facts span{font-size:13px;color:var(--muted-2)}
+.train2__facts b{display:block;font-family:var(--font-head);font-size:16.5px;color:var(--ink);font-weight:700}
+
+@media (max-width:1080px){
+  .facts3{grid-template-columns:1fr 1fr}
+  .price3{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:760px){
+  .facts3{grid-template-columns:1fr}
+  .aud{grid-template-columns:1fr}
+  .syll__item{grid-template-columns:1fr;gap:10px}
+  .syll__num,.syll__h{padding-top:0}
+  .price3{padding:28px 24px}
+}
