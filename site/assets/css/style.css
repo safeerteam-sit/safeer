@@ -1127,3 +1127,46 @@ html[dir="rtl"] .field select{background-position:18px 55%,23px 55%}
   .syll__num,.syll__h{padding-top:0}
   .price3{padding:28px 24px}
 }
+
+/* ---------- training catalogue: track programme cards ---------- */
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prog{padding:28px;display:flex;flex-direction:column;gap:10px;transition:transform .4s var(--ease),border-color .3s}
+.prog:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--violet) 38%, transparent)}
+.prog h3{font-size:18.5px;line-height:1.45;margin:0}
+.prog p{color:var(--muted);font-size:15px;flex:1}
+.prog__meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted-2);margin-top:4px}
+.prog__meta span{padding:4px 11px;border-radius:999px;border:1px solid var(--line)}
+.prog__price{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-family:var(--font-head);font-size:21px;font-weight:800}
+.prog__price .cur{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--muted-2)}
+.prog__cta{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--violet-soft)}
+.prog__cta:hover{color:var(--ink)}
+.track-head{display:grid;gap:14px;margin-bottom:34px}
+.track-head h2{font-size:clamp(24px,2.8vw,34px);font-weight:900}
+.track-head p{color:var(--muted);max-width:62ch}
+
+@media (max-width:1080px){ .progs{grid-template-columns:1fr 1fr} }
+@media (max-width:760px){ .progs{grid-template-columns:1fr} }
+
+/* training catalogue extras */
+.progs--2{grid-template-columns:1fr 1fr}
+.fact3 .cur,.price3__num .cur{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--muted-2)}
+@media (max-width:760px){ .progs--2{grid-template-columns:1fr} }
+
+/* tighter vertical rhythm inside the training catalogue */
+.section--tight{padding:64px 0 0}
+.section--sub{padding:64px 0}
+
+/* a price cell with no published number hides its currency mark */
+.is-tbc .cur{display:none}
+.is-tbc{font-family:var(--font-body) !important;font-size:13.5px !important;font-weight:600 !important;color:var(--muted-2) !important}
+
+/* a track that carries a single programme */
+.progs--1{grid-template-columns:1fr}
+.media-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin-top:26px}
+.media-list li{position:relative;padding-inline-start:20px;font-size:15.5px;color:var(--muted)}
+.media-list li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:8px;height:8px;border-radius:2px;background:var(--grad)}
+@media (max-width:760px){ .media-list{grid-template-columns:1fr} }
+
+/* price cells keep the number and its currency mark on one baseline */
+.price3__num{display:inline-flex;align-items:baseline;gap:8px}
+.fact3 b:has([data-item]){white-space:nowrap}

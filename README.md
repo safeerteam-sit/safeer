@@ -13,7 +13,7 @@ safeer-repo/
 │  ├─ index.html             home
 │  ├─ services/index.html    the two pillars in full (six marketing, three institutional)
 │  ├─ work/index.html        figures, three sector cases, two quotes
-│  ├─ training/index.html    the AI programme: facts, five sessions, tools, project, fee
+│  ├─ training/index.html    the catalogue: three tracks, six programmes, fees, payment
 │  ├─ about/index.html       the company, its facts, the founder
 │  ├─ faq/index.html         six questions + a short contact card
 │  ├─ contact/index.html     the consultation form and direct details
@@ -23,6 +23,7 @@ safeer-repo/
 │     │  └─ style.css        layout, components, motion, responsive rules (no hardcoded colours)
 │     ├─ js/
 │     │  ├─ content.js       every piece of on-page copy, Arabic + English, in one object
+│     │  ├─ prices.js        training fees: one hand-set number per currency (null = not published)
 │     │  ├─ theme.js         theme switch: reads/writes data-mode + data-palette
 │     │  └─ main.js          language switch, reveals, nav, sub-nav, FAQ, form, price switcher
 │     ├─ fonts/              Cairo · IBM Plex Sans Arabic · Plus Jakarta Sans · JetBrains Mono
@@ -42,7 +43,7 @@ Every page carries the same header, footer and script tags; the nav marks the cu
 | Home | `/` | Hero, the two pillars as a summary with a chip row of all nine services, the method, the figures and two cases, the training section (programme, hours, fee, link to `/training/`) |
 | Solutions | `/services/` | The two pillars in full: six marketing services, three institutional development services, a link to the method |
 | Work | `/work/` | The figures band, three sector case cards, two anonymous quotes, both labelled as provisional |
-| Training | `/training/` | The programme in figures (15 hours, five sessions of three, online or in person, graduation project, fee 9,000 EGP in Egypt), the five sessions with their tools, the nine tools, who it is for, the project, the fee panel with the two actions |
+| Training | `/training/` | The catalogue: a currency switch, the selling rules, three tracks and six programmes with their fees, the marketing syllabus in eleven points, the AI management programme in full (15 hours, five sessions, nine tools, the graduation project, the fee panel), the AI media programme in five points, payment, and who it is for |
 | About | `/about/` | The company in two paragraphs, its facts (registration, office, markets, hours), the founder card, the two pillars with links |
 | FAQ | `/faq/` | Six questions beside a short "still have questions" card |
 | Contact | `/contact/` | The consultation form, email, phone, office address, working hours |
@@ -89,11 +90,25 @@ nobody mistakes them for verified data:
   dashboard or a form service, then change `contact.note` / `contact.sent`.
 - **No client logos** are shown, and none should be added until the company has written permission.
 
-The training programme is not placeholder: the name, the 15 hours over five sessions, the tools
-named per session, the graduation project, the delivery formats and the 9,000 EGP fee came from the
-owner. The five session titles and their one-line descriptions are our structuring of his tool list,
-not titles he supplied — rename them freely. No price is shown for Saudi Arabia or the UAE, because
-none was given.
+The training catalogue is built only from programmes the company publishes. Nothing was invented to
+fill a track, and every fee is typed in by hand in each of the three currencies:
+
+| Programme | Track | Facts | Fee (EGP · SAR · AED) |
+| --- | --- | --- | --- |
+| تدريب التسويق الالكتروني الاحترافي | 01 | online, the eleven syllabus points, the tools | 3,500 · 700 · 700 — estimate |
+| تصميم الجرافيك | 01 | a past session | 2,000 · 400 · 400 — estimate |
+| تصميم المواقع | 01 | a past session | 3,000 · 600 · 600 — estimate |
+| تحسين نتائج محركات البحث SEO | 01 | a past session | 2,500 · 500 · 500 — estimate |
+| الذكاء الاصطناعي في إدارة الأعمال والقيادة الإدارية | 02 | 15 hours, five sessions of three, nine tools, graduation project, online or in person | **9,000** · 1,800 · 1,800 — EGP published |
+| التدريب علي انتاج الميديا الاحترافية بالذكاء الاصطناعي | 03 | online, the five points | **450** · 120 · 120 — EGP published |
+
+Every figure except the two published EGP ones is an estimate for the owner to accept or replace; the
+page says so twice, above the tracks and in the fee panel, and states that the final fee is fixed at
+registration. Durations are not published for four of the six, so those read «المدة تُعلن عند التسجيل».
+The five session titles and their one-line descriptions are our structuring of the owner's tool list,
+not titles he supplied — rename them freely.The five session titles and their
+one-line descriptions are our structuring of the owner's tool list, not titles he supplied — rename
+them freely.
 
 Facts that *are* sourced: the company is an Egyptian company registered with the Ministry of Trade,
 its office is on Dokki Street, Dokki, Giza, its phone is +20 114 976 6955 and its email is
@@ -108,13 +123,35 @@ Two independent switches, both attributes on `<html>`: `data-mode` (`dark` defau
 - `Safeer.setTheme({ mode: 'light', palette: 'ocean' })`, `Safeer.getTheme()`
 - URL while reviewing: `?mode=light&palette=emerald`
 
-## Price switcher (present, unused)
+## Fees and the currency switch
 
-`main.js` still carries the per-currency price module from the earlier build: it reads
-`window.SAFEER_PRICES` (currencies × items × online/in-person), writes `[data-item]` cells and
-`[data-cur]` marks, follows the market with `[data-pay]`, and remembers the choice under
-`safeer-cur`, with `?cur=` overriding it. No page defines prices today, so the block is a no-op. It
-is there for the dashboard or for a future pricing page; nothing on the company site needs it.
+`/training/` is the only page that loads `site/assets/js/prices.js`. The rule behind it: **every fee
+is set by hand, per currency. Nothing is converted from another currency, and no cell is calculated
+from another cell.**
+
+```js
+window.SAFEER_PRICES = {
+  default: 'egp',
+  currencies: { egp: { mark: 'ج.م', … }, sar: { mark: 'ر.س', … }, aed: { mark: 'د.إ', … } },
+  items: {
+    media: { egp: { online: 450, inperson: null },  sar: { online: 120, inperson: null }, aed: { online: 120, inperson: null } },
+    ai:    { egp: { online: 9000, inperson: 9000 }, sar: { online: 1800, inperson: 1800 }, aed: { online: 1800, inperson: 1800 } },
+    mkt:   { egp: { online: 3500, inperson: null }, sar: { online: 700, inperson: null }, aed: { online: 700, inperson: null } }
+  }
+};
+```
+
+Every programme carries a number in all three currencies, so the switcher never lands on an empty
+state. A number prints with its currency mark; `null` prints «يُحدَّد عند التسجيل» and hides the mark,
+which is only used where a format is not offered (in-person today). Change a figure only in the
+currency it belongs to — nothing computes SAR from EGP or AED from SAR. Cells are marked in the
+markup with `data-item="<key>" data-format="online|inperson"` plus a `<span class="cur" data-cur>`
+for the mark. The switch remembers the choice under
+`safeer-cur`; `?cur=sar` overrides it.
+
+Payment wording follows the same limit: card (Visa), a Gulf buyer pays in the currency shown and
+their bank does the conversion, and in Egypt InstaPay and Vodafone Cash are accepted too. The page
+says plainly that booking and payment are not connected yet, so registration runs through contact.
 
 ## The dashboard
 

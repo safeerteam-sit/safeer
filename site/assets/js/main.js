@@ -80,14 +80,11 @@
   var CUR_KEY = 'safeer-cur';
   var activeCur = (PRICES && PRICES.default) || 'sar';
 
+  /* a currency is offered whenever it exists in the table: an item may still
+     have no published price in it, and the page then says so in words */
   function availableCurrencies() {
     if (!PRICES) return [];
-    return Object.keys(PRICES.currencies).filter(function (code) {
-      return Object.keys(PRICES.items).every(function (id) {
-        var p = PRICES.items[id][code];
-        return p && typeof p.online === 'number' && typeof p.inperson === 'number';
-      });
-    });
+    return Object.keys(PRICES.currencies);
   }
 
   function applyCurrency(code) {
@@ -100,11 +97,16 @@
     if (!cur) return;
     var mark = currentLang === 'en' ? (cur.markEn || cur.mark) : cur.mark;
     document.querySelectorAll('[data-cur]').forEach(function (el) { el.textContent = mark; });
+    var tbc = STR['price.tbc'];
     document.querySelectorAll('[data-item]').forEach(function (el) {
       var rec = PRICES.items[el.getAttribute('data-item')];
       var fmt = el.getAttribute('data-format');
-      if (!rec || !rec[code] || typeof rec[code][fmt] !== 'number') return;
-      el.textContent = rec[code][fmt].toLocaleString('en-US');
+      var cell = rec && rec[code] ? rec[code][fmt] : null;
+      var priced = typeof cell === 'number';
+      el.textContent = priced
+        ? cell.toLocaleString('en-US')
+        : (tbc ? (tbc[currentLang] || tbc.ar) : '');
+      if (el.parentElement) el.parentElement.classList.toggle('is-tbc', !priced);
     });
     document.querySelectorAll('[data-pay]').forEach(function (el) {
       el.classList.toggle('is-off', el.getAttribute('data-pay') !== cur.pay);
