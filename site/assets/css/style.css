@@ -108,8 +108,9 @@ body::after{
 
 .card{
   position:relative;border-radius:var(--r-lg);
-  background:linear-gradient(180deg,color-mix(in srgb, var(--fg) 5.5%, transparent),color-mix(in srgb, var(--fg) 2%, transparent));
+  background:color-mix(in srgb, var(--surface-card) 94%, transparent);
   border:1px solid var(--line);
+  box-shadow:var(--shadow-card);
   backdrop-filter:blur(14px);
   overflow:hidden;
 }
@@ -1004,7 +1005,7 @@ html[lang="en"] .course:hover .course__link svg{transform:translateX(5px) scaleX
 .field__label{font-size:13px;color:var(--muted)}
 .field input,.field select{
   width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);
-  background:color-mix(in srgb, var(--fg) 4%, transparent);color:var(--ink);
+  background:color-mix(in srgb, var(--surface-card) 92%, transparent);color:var(--ink);
   font-family:inherit;font-size:15px;line-height:1.5;
 }
 .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(0% + 18px) 55%,calc(0% + 23px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
@@ -1103,7 +1104,7 @@ html[dir="rtl"] .field select{background-position:18px 55%,23px 55%}
 .syll .chips{margin-top:14px;gap:8px}
 .syll .chip{font-size:12.5px;padding:6px 13px}
 
-.aud{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;margin-top:26px}
+.aud{display:grid;grid-template-columns:auto auto;justify-content:start;gap:14px 44px;margin-top:26px;max-width:820px}
 .aud li{position:relative;padding-inline-start:20px;font-size:15.5px;color:var(--muted)}
 .aud li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:8px;height:8px;border-radius:2px;background:var(--grad)}
 
@@ -1160,9 +1161,14 @@ html[dir="rtl"] .field select{background-position:18px 55%,23px 55%}
 .is-tbc .cur{display:none}
 .is-tbc{font-family:var(--font-body) !important;font-size:13.5px !important;font-weight:600 !important;color:var(--muted-2) !important}
 
-/* a track that carries a single programme */
+/* a track that carries a single programme: the card keeps the width of one
+   card in a two-card row instead of stretching across the whole container */
 .progs--1{grid-template-columns:1fr}
-.media-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin-top:26px}
+.progs--1 .prog{max-width:586px}
+/* a list of short items in two columns: keep the block close to the measure of
+   its own text, so the pair reads as one list instead of two islands in a
+   full-width row with a dead gutter between them */
+.media-list{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px 44px;margin-top:26px;max-width:820px}
 .media-list li{position:relative;padding-inline-start:20px;font-size:15.5px;color:var(--muted)}
 .media-list li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:8px;height:8px;border-radius:2px;background:var(--grad)}
 @media (max-width:760px){ .media-list{grid-template-columns:1fr} }

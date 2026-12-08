@@ -116,11 +116,11 @@ safeer.team@gmail.com. The service list follows the company's own published serv
 
 ## Theme
 
-Two independent switches, both attributes on `<html>`: `data-mode` (`dark` default, `light`) and
+Two independent switches, both attributes on `<html>`: `data-mode` (`light` default, `dark`) and
 `data-palette` (`violet` default, `ocean`, `emerald`, `sunset`). All colours, radii and fonts live in
 `site/assets/css/theme.css`; `style.css` never writes a colour by hand.
 
-- `Safeer.setTheme({ mode: 'light', palette: 'ocean' })`, `Safeer.getTheme()`
+- `Safeer.setTheme({ mode: 'dark', palette: 'ocean' })`, `Safeer.getTheme()`
 - URL while reviewing: `?mode=light&palette=emerald`
 
 ## Fees and the currency switch

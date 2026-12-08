@@ -19,7 +19,7 @@
 
   function read() {
     return {
-      mode: root.getAttribute('data-mode') || 'dark',
+      mode: root.getAttribute('data-mode') || 'light',
       palette: root.getAttribute('data-palette') || 'violet'
     };
   }

@@ -6,120 +6,174 @@
 
    Two independent switches, both set as attributes on <html>:
 
-     data-mode     "dark" (default) | "light"
+     data-mode     "light" (default) | "dark"
      data-palette  "violet" (default) | "ocean" | "emerald" | "sunset"
 
    So a dashboard only has to write, for example:
 
-     <html lang="ar" dir="rtl" data-mode="light" data-palette="emerald">
+     <html lang="ar" dir="rtl" data-mode="dark" data-palette="ocean">
 
    The same two values can be set at runtime from the console or a dashboard:
 
-     Safeer.setTheme({ mode: 'light', palette: 'ocean' })
+     Safeer.setTheme({ mode: 'dark', palette: 'ocean' })
 
-   ...or by URL while reviewing the design:  ?mode=light&palette=ocean
+   ...or by URL while reviewing the design:  ?mode=dark&palette=ocean
 
-   To add a palette, copy a [data-palette="..."] block and change the nine
+   To add a palette, copy a [data-palette="..."] block and change the raw
    accent values. Nothing else in the CSS needs to change: every tint,
-   border and gradient on the page is mixed from these nine colours.
+   border, gradient and shadow on the page is mixed from those raw colours.
    ========================================================================== */
 
-/* ---------- 1. Defaults: dark mode, brand violet ---------- */
+/* ---------- 1. The raw accent colours (the only literal hues) ---------- */
 :root{
-  /* accent palette — brand defaults */
-  --violet:#7C3AED;         /* Electric Violet  */
-  --violet-soft:#A78BFA;    /* lighter accent, used on dark */
-  --violet-tint:#C4B5FD;    /* accent for small text on dark */
-  --magenta:#C026D3;        /* Magenta */
-  --magenta-tint:#F0ABFC;
-  --orange:#FF6B00;         /* Neon Sunset */
-  --orange-tint:#FDBA74;
-  --burnt:#EA580C;          /* Deep Burnt */
-  --amber:#FBBF24;
-  --amber-tint:#FDE68A;
-  --ok:#34D399;             /* status green */
+  /* the default family: electric violet into burnt sunset orange */
+  --violet-raw:#7C3AED;
+  --magenta-raw:#B02BC8;
+  --orange-raw:#FF6B00;
+  --burnt-raw:#EA580C;
+  --amber-raw:#F59E0B;
+  --ok-raw:#10B981;
+}
 
-  /* surfaces, darkest to lightest */
-  --bg:#0B0E14;             /* Obsidian Carbon — page */
-  --s-0:#0B0E14;            /* page / deepest */
-  --s-1:#0E1119;            /* cards */
-  --s-2:#12151D;            /* raised cards */
-  --s-3:#151A24;            /* panels */
-  --s-deep:#0D1018;         /* gradient stops */
-  --s-tint-1:#141026;       /* violet-tinted stop */
-  --s-tint-2:#1A0F14;       /* warm-tinted stop */
+/* ---------- 2. Palettes (accent families) ---------- */
+[data-palette="violet"]{
+  --violet-raw:#7C3AED;
+  --magenta-raw:#B02BC8;
+  --orange-raw:#FF6B00;
+  --burnt-raw:#EA580C;
+  --amber-raw:#F59E0B;
+}
 
-  /* type */
-  --ink:#F6F6FB;
-  --ink-strong:#FFFFFF;
-  --muted:#A2A7B8;
-  --muted-2:#7C8296;
+/* deep blue into teal: cooler, more corporate */
+[data-palette="ocean"]{
+  --violet-raw:#2563EB;
+  --magenta-raw:#0EA5E9;
+  --orange-raw:#0D9488;
+  --burnt-raw:#0F766E;
+  --amber-raw:#F59E0B;
+}
 
-  /* translucent bases */
-  --fg:#FFFFFF;             /* base for every tint and hairline */
+/* green into lime: growth / sustainability angle */
+[data-palette="emerald"]{
+  --violet-raw:#059669;
+  --magenta-raw:#10B981;
+  --orange-raw:#65A30D;
+  --burnt-raw:#4D7C0F;
+  --amber-raw:#F59E0B;
+}
+
+/* amber into rose: warmer, event / campaign feel */
+[data-palette="sunset"]{
+  --violet-raw:#EA580C;
+  --magenta-raw:#E11D48;
+  --orange-raw:#F59E0B;
+  --burnt-raw:#B45309;
+  --amber-raw:#F59E0B;
+}
+
+/* ---------- 3. Default mode: warm cream (light) ---------- */
+:root{
+  /* surfaces, page tone down to the deepest panel */
+  --bg:#F7F2EA;             /* warm ivory page */
+  --s-0:#F7F2EA;            /* page / deepest */
+  --s-1:#F2EADD;            /* cards and panels */
+  --s-2:#EDE3D4;            /* raised cards */
+  --s-3:#E5D9C5;            /* pressed / deeper panels */
+  --s-deep:#FBF7F0;         /* the lightest gradient stop */
+  --s-tint-1:#F4ECFA;       /* violet-tinted stop */
+  --s-tint-2:#FDF0E7;       /* warm-tinted stop */
+  --surface-card:#FFFCF7;   /* the paper a card sits on */
+
+  /* type: deep plum, never pure black */
+  --ink:#33212E;
+  --ink-strong:#241722;
+  --muted:#5E4A57;
+  --muted-2:#78606E;
+
+  /* the base every hairline, tint and glass wash is mixed from */
+  --fg:#33212E;
   --on-accent:#FFFFFF;      /* text on a filled accent button */
   --media-ink:#FFFFFF;      /* text on the dark video / poster surfaces */
-  --on-cta:#F6F6FB;         /* text on the closing CTA card */
-  --on-cta-muted:#A2A7B8;
-  --on-cta-line:var(--line-2);
+  --on-cta:#FFFFFF;         /* text on the closing CTA card */
+  --on-cta-muted:rgba(255,255,255,.82);
+  --on-cta-line:rgba(255,255,255,.42);
 
-  /* media surfaces: the video poster, the course thumbnails, the showreel
-     and the player modal. They stay dark in BOTH modes, so the artwork and
-     the play controls read the same on a light page as on a dark one.
-     These are deliberately not overridden by the light block below. */
-  --media-1:#141026;
-  --media-2:#0D1018;
-  --media-3:#1A0F14;
-  --media-muted:#A2A7B8;
-  --media-scrim:color-mix(in srgb, #0B0E14 92%, transparent);
-  --media-scrim-soft:color-mix(in srgb, #0B0E14 62%, transparent);
+  /* media surfaces: the video poster, the course thumbnails and the player
+     modal. They stay dark in BOTH modes so the artwork and the play controls
+     read the same on a cream page as on a dark one. Deliberately not
+     overridden by the dark block below. */
+  --media-1:#241A33;
+  --media-2:#171022;
+  --media-3:#2C1A16;
+  --media-muted:#C7B8C2;
+  --media-scrim:color-mix(in srgb, #171022 92%, transparent);
+  --media-scrim-soft:color-mix(in srgb, #171022 62%, transparent);
 
   /* a QR code is always dark modules on white, whatever the page theme */
-  --qr-ink:#0B0E14;
+  --qr-ink:#241722;
   --qr-paper:#FFFFFF;
 
   /* small inset chips (the countdown boxes on the pricing ticket) */
-  --chip-bg:color-mix(in srgb, #000 34%, transparent);
+  --chip-bg:color-mix(in srgb, #33212E 7%, transparent);
 
   /* the closing CTA card: accent washes over the page surface */
   --cta-surface:
-    radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--violet) 45%, transparent), transparent 55%),
-    radial-gradient(120% 140% at 85% 100%, color-mix(in srgb, var(--orange) 40%, transparent), transparent 55%),
-    var(--s-1);
+    radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--violet-raw) 88%, transparent), transparent 62%),
+    radial-gradient(120% 140% at 85% 100%, color-mix(in srgb, var(--burnt-raw) 84%, transparent), transparent 62%),
+    color-mix(in srgb, var(--violet-raw) 52%, #2A1725);
 
   /* lines, glass, scrims */
-  --line:color-mix(in srgb, var(--fg) 9%, transparent);
-  --line-2:color-mix(in srgb, var(--fg) 14%, transparent);
-  --glass:color-mix(in srgb, var(--fg) 3.5%, transparent);
-  --scrim:color-mix(in srgb, var(--bg) 72%, transparent);
+  --line:color-mix(in srgb, var(--fg) 12%, transparent);
+  --line-2:color-mix(in srgb, var(--fg) 18%, transparent);
+  --glass:color-mix(in srgb, #FFFFFF 62%, transparent);
+  --scrim:color-mix(in srgb, var(--bg) 80%, transparent);
 
-  /* brand gradients */
-  --grad:linear-gradient(100deg,var(--violet) 0%,var(--magenta) 46%,var(--orange) 100%);
+  /* brand gradient: deep enough that white type sits on it and the same
+     gradient still reads as type on the cream page */
+  --grad-a:#6D28D9;
+  --grad-b:#C2410C;
+  --grad:linear-gradient(100deg, var(--grad-a) 0%, var(--grad-b) 100%);
   --grad-soft:linear-gradient(100deg,
-      color-mix(in srgb, var(--violet) 55%, transparent),
-      color-mix(in srgb, var(--magenta) 45%, transparent),
-      color-mix(in srgb, var(--orange) 55%, transparent));
+      color-mix(in srgb, var(--grad-a) 30%, transparent),
+      color-mix(in srgb, var(--grad-b) 30%, transparent));
 
   /* page atmosphere (fixed glows behind everything) */
   --atmos:
-    radial-gradient(900px 520px at 88% -6%, color-mix(in srgb, var(--violet) 30%, transparent), transparent 62%),
-    radial-gradient(760px 460px at 6% 8%, color-mix(in srgb, var(--magenta) 16%, transparent), transparent 65%),
-    radial-gradient(900px 600px at 50% 108%, color-mix(in srgb, var(--orange) 16%, transparent), transparent 62%),
+    radial-gradient(900px 520px at 88% -6%, color-mix(in srgb, var(--violet-raw) 10%, transparent), transparent 62%),
+    radial-gradient(760px 460px at 6% 8%, color-mix(in srgb, var(--orange-raw) 8%, transparent), transparent 65%),
+    radial-gradient(900px 600px at 50% 108%, color-mix(in srgb, var(--burnt-raw) 9%, transparent), transparent 62%),
     var(--bg);
-  --grid-line:color-mix(in srgb, var(--fg) 2.8%, transparent);
-  --grid-opacity:.5;
+  --grid-line:color-mix(in srgb, var(--fg) 5%, transparent);
+  --grid-opacity:.35;
+
+  /* accents as they have to read on a cream page: the fills stay true to the
+     family, the small-text variants are mixed towards plum */
+  --violet:var(--violet-raw);
+  --violet-soft:color-mix(in srgb, var(--violet-raw) 64%, #2A1725);
+  --violet-tint:color-mix(in srgb, var(--violet-raw) 70%, #2A1725);
+  --magenta:var(--magenta-raw);
+  --magenta-tint:color-mix(in srgb, var(--magenta-raw) 70%, #2A1725);
+  --orange:var(--orange-raw);
+  --orange-tint:color-mix(in srgb, var(--orange-raw) 58%, #2A1725);
+  --burnt:var(--burnt-raw);
+  --amber:var(--amber-raw);
+  --amber-tint:#B45309;
+  --ok:var(--ok-raw);
 
   /* radii */
   --r-xs:8px;
   --r-sm:14px;
   --r-md:20px;
-  --r-lg:28px;
+  --r-lg:26px;
   --r-pill:999px;
 
-  /* elevation */
-  --shadow:0 40px 90px -50px color-mix(in srgb, var(--violet) 85%, transparent);
-  --shadow-orange:0 30px 80px -50px color-mix(in srgb, var(--orange) 75%, transparent);
-  --shadow-ink:0 60px 100px -60px #000;
+  /* elevation: soft, warm and low, so cards sit on the cream instead of
+     glowing off it */
+  --shadow-soft:0 12px 34px -20px rgba(51,32,47,.20);
+  --shadow-card:0 1px 2px rgba(51,32,47,.04), 0 18px 44px -28px rgba(51,32,47,.24);
+  --shadow:0 26px 64px -38px rgba(51,32,47,.30);
+  --shadow-orange:0 26px 60px -36px rgba(154,52,18,.34);
+  --shadow-ink:0 40px 80px -50px rgba(51,32,47,.35);
 
   /* type */
   --font-head:'Cairo',sans-serif;
@@ -132,94 +186,72 @@
   --maxw:1240px;
 }
 
-/* ---------- 2. Palettes ---------- */
-[data-palette="violet"]{
-  --violet:#7C3AED; --violet-soft:#A78BFA; --violet-tint:#C4B5FD;
-  --magenta:#C026D3; --magenta-tint:#F0ABFC;
-  --orange:#FF6B00; --orange-tint:#FDBA74; --burnt:#EA580C;
-  --amber:#FBBF24; --amber-tint:#FDE68A;
-}
+/* ---------- 4. Dark mode: warm plum, same accents ---------- */
+[data-mode="dark"]{
+  --bg:#17121A;
+  --s-0:#17121A;
+  --s-1:#1E1822;
+  --s-2:#251E2A;
+  --s-3:#2C2431;
+  --s-deep:#1A141E;
+  --s-tint-1:#241A33;
+  --s-tint-2:#2C1A16;
+  --surface-card:#221B26;
 
-/* deep blue → teal: cooler, more corporate */
-[data-palette="ocean"]{
-  --violet:#2563EB; --violet-soft:#93C5FD; --violet-tint:#BFDBFE;
-  --magenta:#0EA5E9; --magenta-tint:#BAE6FD;
-  --orange:#14B8A6; --orange-tint:#99F6E4; --burnt:#0D9488;
-  --amber:#FBBF24; --amber-tint:#FDE68A;
-}
+  --ink:#F7F1EC;
+  --ink-strong:#FFFCF8;
+  --muted:#BCACB6;
+  --muted-2:#9E8D98;
 
-/* green → lime: growth / sustainability angle */
-[data-palette="emerald"]{
-  --violet:#059669; --violet-soft:#6EE7B7; --violet-tint:#A7F3D0;
-  --magenta:#10B981; --magenta-tint:#A7F3D0;
-  --orange:#84CC16; --orange-tint:#D9F99D; --burnt:#4D7C0F;
-  --amber:#FBBF24; --amber-tint:#FDE68A;
-}
-
-/* amber → rose: warmer, event / campaign feel */
-[data-palette="sunset"]{
-  --violet:#EA580C; --violet-soft:#FDBA74; --violet-tint:#FED7AA;
-  --magenta:#E11D48; --magenta-tint:#FECDD3;
-  --orange:#F59E0B; --orange-tint:#FDE68A; --burnt:#B45309;
-  --amber:#FBBF24; --amber-tint:#FEF3C7;
-}
-
-/* ---------- 3. Light mode ---------- */
-[data-mode="light"]{
-  --bg:#F5F5FA;
-  --s-0:#F5F5FA;
-  --s-1:#FFFFFF;
-  --s-2:#FFFFFF;
-  --s-3:#EEEFF6;
-  --s-deep:#F8F8FC;
-  --s-tint-1:#F1EDFB;
-  --s-tint-2:#FDF2EC;
-
-  --ink:#14161F;
-  --ink-strong:#0B0E14;
-  --muted:#565D71;
-  --muted-2:#767D91;
-
-  --fg:#0B0E14;             /* hairlines and tints flip to ink */
+  --fg:#FFFFFF;
   --on-accent:#FFFFFF;
-  --media-ink:#FFFFFF;      /* the video poster stays dark in both modes */
-  --on-cta:#FFFFFF;         /* the CTA wash is deeper here, so white type */
-  --on-cta-muted:color-mix(in srgb, #FFFFFF 80%, transparent);
-  --on-cta-line:color-mix(in srgb, #FFFFFF 42%, transparent);
-  --chip-bg:color-mix(in srgb, #0B0E14 7%, transparent);
+  --media-ink:#FFFFFF;
+  --on-cta:#FFFFFF;
+  --on-cta-muted:rgba(255,255,255,.80);
+  --on-cta-line:rgba(255,255,255,.40);
+  --chip-bg:color-mix(in srgb, #000 34%, transparent);
 
-  /* the CTA needs a deeper wash on a white page for white type to hold up */
   --cta-surface:
-    radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--violet) 88%, transparent), transparent 62%),
-    radial-gradient(120% 140% at 85% 100%, color-mix(in srgb, var(--orange) 82%, transparent), transparent 62%),
-    color-mix(in srgb, var(--violet) 55%, #0B0E14);
+    radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--violet-raw) 45%, transparent), transparent 55%),
+    radial-gradient(120% 140% at 85% 100%, color-mix(in srgb, var(--orange-raw) 38%, transparent), transparent 55%),
+    var(--s-1);
 
-  --line:color-mix(in srgb, var(--fg) 12%, transparent);
-  --line-2:color-mix(in srgb, var(--fg) 18%, transparent);
-  --glass:color-mix(in srgb, var(--fg) 4%, transparent);
-  --scrim:color-mix(in srgb, #FFFFFF 78%, transparent);
+  --line:color-mix(in srgb, var(--fg) 9%, transparent);
+  --line-2:color-mix(in srgb, var(--fg) 14%, transparent);
+  --glass:color-mix(in srgb, var(--fg) 3.5%, transparent);
+  --scrim:color-mix(in srgb, var(--bg) 72%, transparent);
 
-  /* accents need a touch more depth on white */
-  --violet-soft:color-mix(in srgb, var(--violet) 78%, #0B0E14);
-  --violet-tint:color-mix(in srgb, var(--violet) 82%, #0B0E14);
-  --orange-tint:color-mix(in srgb, var(--orange) 72%, #0B0E14);
-  --magenta-tint:color-mix(in srgb, var(--magenta) 78%, #0B0E14);
-  --amber-tint:color-mix(in srgb, var(--amber) 62%, #0B0E14);
+  --grad-a:#7C3AED;
+  --grad-b:#C2410C;
 
   --atmos:
-    radial-gradient(900px 520px at 88% -6%, color-mix(in srgb, var(--violet) 13%, transparent), transparent 62%),
-    radial-gradient(760px 460px at 6% 8%, color-mix(in srgb, var(--magenta) 9%, transparent), transparent 65%),
-    radial-gradient(900px 600px at 50% 108%, color-mix(in srgb, var(--orange) 11%, transparent), transparent 62%),
+    radial-gradient(900px 520px at 88% -6%, color-mix(in srgb, var(--violet-raw) 26%, transparent), transparent 62%),
+    radial-gradient(760px 460px at 6% 8%, color-mix(in srgb, var(--magenta-raw) 13%, transparent), transparent 65%),
+    radial-gradient(900px 600px at 50% 108%, color-mix(in srgb, var(--orange-raw) 14%, transparent), transparent 62%),
     var(--bg);
-  --grid-line:color-mix(in srgb, var(--fg) 5%, transparent);
-  --grid-opacity:.35;
+  --grid-line:color-mix(in srgb, var(--fg) 2.8%, transparent);
+  --grid-opacity:.5;
 
-  --shadow:0 30px 70px -46px color-mix(in srgb, var(--violet) 55%, transparent);
-  --shadow-orange:0 26px 60px -44px color-mix(in srgb, var(--orange) 50%, transparent);
-  --shadow-ink:0 40px 80px -50px rgba(11,14,20,.35);
+  --violet:var(--violet-raw);
+  --violet-soft:color-mix(in srgb, var(--violet-raw) 52%, #FFFFFF);
+  --violet-tint:color-mix(in srgb, var(--violet-raw) 50%, #FFFFFF);
+  --magenta:var(--magenta-raw);
+  --magenta-tint:color-mix(in srgb, var(--magenta-raw) 52%, #FFFFFF);
+  --orange:var(--orange-raw);
+  --orange-tint:color-mix(in srgb, var(--orange-raw) 56%, #FFFFFF);
+  --burnt:var(--burnt-raw);
+  --amber:var(--amber-raw);
+  --amber-tint:#FCD34D;
+  --ok:var(--ok-raw);
+
+  --shadow-soft:0 12px 34px -20px rgba(0,0,0,.55);
+  --shadow-card:0 1px 0 rgba(255,255,255,.03), 0 18px 40px -28px rgba(0,0,0,.60);
+  --shadow:0 40px 90px -50px color-mix(in srgb, var(--violet-raw) 85%, transparent);
+  --shadow-orange:0 30px 80px -50px color-mix(in srgb, var(--orange-raw) 75%, transparent);
+  --shadow-ink:0 60px 100px -60px #000;
 }
 
-/* ---------- 4. Language typography ---------- */
+/* ---------- 5. Language typography ---------- */
 /* English runs on Jakarta Sans; Arabic keeps Cairo + IBM Plex Sans Arabic */
 html[lang="en"]{
   --font-head:'Jakarta',system-ui,sans-serif;
