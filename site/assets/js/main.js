@@ -34,7 +34,11 @@
       el.setAttribute('aria-label', rec[currentLang] != null ? rec[currentLang] : rec.ar);
     });
 
-    var t = STR['meta.title'], d = STR['meta.desc'];
+    /* each page carries data-page="services" (and so on); the matching
+       meta.<page>.title / meta.<page>.desc keys give it its own head */
+    var page = document.documentElement.getAttribute('data-page') || 'home';
+    var t = STR['meta.' + page + '.title'] || STR['meta.title'];
+    var d = STR['meta.' + page + '.desc'] || STR['meta.desc'];
     if (t) document.title = t[currentLang] || t.ar;
     var md = document.querySelector('meta[name="description"]');
     if (md && d) md.setAttribute('content', d[currentLang] || d.ar);
@@ -180,13 +184,21 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   }
 
+  /* ---------- nav: solid once the page scrolls under it ---------- */
+  var navEl = document.getElementById('nav');
+  if (navEl) {
+    var onNavScroll = function () { navEl.classList.toggle('is-stuck', window.scrollY > 12); };
+    onNavScroll();
+    window.addEventListener('scroll', onNavScroll, { passive: true });
+  }
+
   /* ---------- sub-nav: appears once the hero is behind you ---------- */
   var subnav = document.getElementById('subnav');
-  var hero = document.querySelector('.hero2');
+  var hero = document.querySelector('.hero2, .pagehead');
   if (subnav && hero) {
     var onScroll = function () {
       var past = window.scrollY > hero.offsetHeight * 0.6;
-      subnav.classList.toggle('is-on', past);
+      subnav.classList.toggle('is-shown', past);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

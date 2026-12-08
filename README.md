@@ -5,13 +5,17 @@ institutional-development house, with training presented as one secondary offer 
 company's separate training platform.
 
 Arabic is the default and drives the RTL layout; English is a full second version of every string.
-No build step, no dependencies, no backend. Open `site/index.html` or drop the folder on any static
-host.
+No build step, no dependencies, no backend. Drop the folder on any static host.
 
 ```
 safeer-repo/
 ├─ site/                     the public site
-│  ├─ index.html             the whole page, one file
+│  ├─ index.html             home
+│  ├─ services/index.html    the two pillars in full (six marketing, three institutional)
+│  ├─ work/index.html        figures, three sector cases, two quotes
+│  ├─ about/index.html       the company, its facts, the founder
+│  ├─ faq/index.html         six questions + a short contact card
+│  ├─ contact/index.html     the consultation form and direct details
 │  └─ assets/
 │     ├─ css/
 │     │  ├─ theme.css        every colour, radius, shadow and font — the only file to edit for theme
@@ -26,21 +30,27 @@ safeer-repo/
    └─ README.md
 ```
 
-## The page, top to bottom
+## The pages
 
-1. **Hero** — the company position in one line: we build the marketing presence and develop the
-   organisation from within. Two pillar cards link to the two sections.
-2. **الركيزتان** (01) — the two pillars side by side, each with its sub-services.
-3. **حلول التسويق** (02) — six cards: digital marketing, media production, platform and social
-   management, brand identity, websites and apps, search optimisation.
-4. **حلول التطوير المؤسسي** (03) — three cards: business development, systems and processes,
-   organisational structure.
-5. **منهجيتنا** (04) — four steps: diagnosis, plan, execution, measurement.
-6. **الأعمال والنتائج** (05) — starting figures, three anonymised case cards, two anonymised quotes.
-7. **التدريب** (06) — one short section that says training runs on its own platform and links out.
-8. **من نحن** (07) — the company, its registration, office and markets, plus the founder card.
-9. **الأسئلة** (08) — six questions.
-10. **تواصل** (09) — the consultation form and direct contact details.
+Each page is a folder with its own `index.html`, so the URLs stay clean (`/services/`, `/work/`).
+Every page carries the same header, footer and script tags; the nav marks the current page with
+`class="is-active"` and `aria-current="page"`.
+
+| Page | URL | What is on it |
+| --- | --- | --- |
+| Home | `/` | Hero, the two pillars as a summary with a chip row of all nine services, the method, the figures and two cases, the training pointer |
+| Solutions | `/services/` | The two pillars in full: six marketing services, three institutional development services, a link to the method |
+| Work | `/work/` | The figures band, three sector case cards, two anonymous quotes, both labelled as provisional |
+| About | `/about/` | The company in two paragraphs, its facts (registration, office, markets, hours), the founder card, the two pillars with links |
+| FAQ | `/faq/` | Six questions beside a short "still have questions" card |
+| Contact | `/contact/` | The consultation form, email, phone, office address, working hours |
+
+Paths: the home page links to `services/`, `work/`…; a subpage links to `../services/`, `../work/`…
+and to `../index.html#method` for the section on the home page. Keep that pattern when adding a page.
+
+**Each page has its own head.** `<html data-page="services">` selects the matching pair of keys in
+`content.js` (`meta.services.title`, `meta.services.desc`), so every page has its own `<title>` and
+meta description in both languages. A new page needs its `data-page` value and that pair of keys.
 
 ## Editing copy
 
@@ -54,17 +64,18 @@ The markup carries `data-i18n="hero.h1a"`; accessible labels use `data-i18n-aria
 original and is written in neutral Gulf business Arabic, not Egyptian dialect. The English is written
 for the same audience rather than translated word for word. A missing key falls back to Arabic.
 
-Language: the switcher in the nav sets it. Programmatically `Safeer.setLang('en')` /
-`Safeer.getLang()`. Remembered in `localStorage` under `safeer-lang`, overridable with `?lang=en`.
+Language: the switcher in the nav sets it, and the choice carries across pages. Programmatically
+`Safeer.setLang('en')` / `Safeer.getLang()`. Remembered in `localStorage` under `safeer-lang`,
+overridable with `?lang=en`.
 
 ## Placeholder content — what still needs real material
 
-These are the only places on the page that are not sourced fact. They are deliberately marked so
+These are the only places on the site that are not sourced fact. They are deliberately marked so
 nobody mistakes them for verified data:
 
-- **The four figures** in the work section (+120 clients, +340 projects, +7 years, 3 markets) are
-  starting values. The page carries the line «أرقام مبدئية — تُستبدل بأرقام موثقة من لوحة التحكم»
-  under them.
+- **The four figures** (+120 clients, +340 projects, +7 years, 3 markets) are starting values. The
+  line «أرقام مبدئية — تُستبدل بأرقام موثقة من لوحة التحكم» sits under them on the home page and on
+  the work page.
 - **The three case cards** describe sectors, never named clients, and carry no measured result:
   retail, services, education. Replace them with real case studies once clients approve.
 - **The two quotes** are anonymous and labelled as illustrative («أقوال توضيحية بلا أسماء»).
@@ -109,5 +120,7 @@ is there for the dashboard or for a future pricing page; nothing on the company 
 
 ## Deploying
 
-The site is static: publishing `site/` on GitHub Pages, Netlify or any static host works as it is.
-`site/index.html` is the entry point, assets are relative, and there is no server-side code.
+The site is static. Publish the `site/` folder on GitHub Pages (source: that folder, or a workflow
+that copies it), Netlify or any static host. Every page is a folder with an `index.html`, so
+`/services/` resolves without redirects; assets are relative, so the site also works from a
+subfolder such as `user.github.io/repo/`.

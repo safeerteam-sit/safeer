@@ -8,7 +8,7 @@ not change when the dashboard lands.
 
 ## What the public site already exposes
 
-The landing page keeps its theme and its language as two attributes on `<html>`, so the dashboard
+Every page keeps its theme and its language as two attributes on `<html>`, so the dashboard
 only has to write them:
 
 ```html

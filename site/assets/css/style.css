@@ -1034,3 +1034,53 @@ html[dir="rtl"] .field select{background-position:18px 55%,23px 55%}
   .stats2{padding:26px 0}
   .form2{padding:24px 20px}
 }
+
+/* ==========================================================================
+   MULTI-PAGE COMPONENTS
+   The site is split into pages now; these are the parts only a page needs.
+   Same tokens as the rest of the file: no colour is written here by hand.
+   ========================================================================== */
+
+/* ---------- page head: the top of every page except the home hero ---------- */
+.pagehead{padding:140px 0 58px;border-bottom:1px solid var(--line);position:relative;overflow:clip}
+.pagehead::before{
+  content:"";position:absolute;inset-inline-start:50%;top:-170px;width:640px;height:430px;
+  transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--violet) 24%, transparent), transparent 70%);
+  filter:blur(28px);
+}
+.pagehead .container{position:relative}
+.pagehead h1{font-size:clamp(28px,4.4vw,56px);font-weight:900;line-height:1.18;margin:18px 0 18px;letter-spacing:-.02em}
+.pagehead__lead{color:var(--muted);font-size:clamp(15.5px,1.3vw,19px);max-width:60ch}
+.crumbs{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted-2)}
+.crumbs a{color:var(--muted);transition:color .3s}
+.crumbs a:hover{color:var(--ink)}
+.crumbs [aria-hidden]{opacity:.45}
+
+/* ---------- service chips: the nine services, linking into their page ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips .chip{text-decoration:none}
+
+@media (max-width:760px){
+  .pagehead{padding:112px 0 44px}
+}
+
+/* ---------- footer page links (multi-page nav) ---------- */
+.footer__nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.footer__nav a{font-size:13.5px;color:var(--muted)}
+.footer__nav a:hover{color:var(--ink)}
+.footer__nav a[aria-current="page"]{color:var(--ink)}
+
+/* FAQ page: the list runs full width, no side column */
+.faq-wrap--single{grid-template-columns:1fr;max-width:900px;gap:0}
+
+/* FAQ page: the list beside a short "still have questions" card */
+.faq-wrap--wide{grid-template-columns:1.28fr .72fr}
+.faq-side{padding:28px;display:grid;gap:14px;align-content:start}
+.faq-side h3{font-family:var(--font-head);font-size:19px;line-height:1.5}
+.faq-side p{color:var(--muted);font-size:14.5px}
+.faq-side .btn{justify-content:center}
+@media (max-width:1080px){
+  .faq-wrap--wide{grid-template-columns:1fr}
+  .faq-side{padding:24px 20px}
+}

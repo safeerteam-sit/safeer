@@ -16,6 +16,7 @@ window.SAFEER_STRINGS = {
   "aria.brand": { ar: "شركة سفير للتسويق والتدريب — الرئيسية", en: "Safeer Marketing & Training — home" },
   "aria.menu": { ar: "القائمة", en: "Menu" },
   "aria.lang": { ar: "اللغة", en: "Language" },
+  "aria.mainnav": { ar: "التنقل الرئيسي", en: "Main navigation" },
 
   /* ---------- navigation ---------- */
   "nav.1": { ar: "حلولنا", en: "Solutions" },
@@ -226,5 +227,43 @@ Object.assign(window.SAFEER_STRINGS, {
 
   "contact.phoneLabel": { ar: "الهاتف", en: "Phone" },
   "contact.addrLabel": { ar: "العنوان", en: "Address" },
-  "contact.addr": { ar: "شارع الدقي، الدقي، الجيزة، مصر", en: "Dokki Street, Dokki, Giza, Egypt" }
+  "contact.addr": { ar: "شارع الدقي، الدقي، الجيزة، مصر", en: "Dokki Street, Dokki, Giza, Egypt" },
+
+  /* ---------- multi-page: one head per page ---------- */
+  "meta.home.title": { ar: "شركة سفير للتسويق والتدريب — حلول تسويق وحلول تطوير مؤسسي", en: "Safeer Marketing & Training — marketing and institutional development" },
+  "meta.home.desc": { ar: "شركة سفير للتسويق والتدريب: حلول تسويق متكاملة وحلول تطوير مؤسسي للشركات في السعودية والإمارات ومصر.", en: "Safeer Marketing & Training: integrated marketing solutions and institutional development for companies in Saudi Arabia, the UAE and Egypt." },
+  "meta.services.title": { ar: "حلولنا — شركة سفير للتسويق والتدريب", en: "Our solutions — Safeer Marketing & Training" },
+  "meta.services.desc": { ar: "حلول التسويق الست وحلول التطوير المؤسسي الثلاث: من الاستراتيجية والمحتوى والإعلانات إلى الأنظمة والهيكل التنظيمي.", en: "Six marketing solutions and three institutional development solutions, from strategy, content and paid media to systems and organisational design." },
+  "meta.work.title": { ar: "أعمالنا — شركة سفير للتسويق والتدريب", en: "Our work — Safeer Marketing & Training" },
+  "meta.work.desc": { ar: "نماذج من عملنا مع قطاعات التجزئة والخدمات والتعليم، بوصف القطاع دون أسماء عملاء.", en: "Samples of our work with retail, services and education, described by sector rather than by client name." },
+  "meta.about.title": { ar: "من نحن — شركة سفير للتسويق والتدريب", en: "About us — Safeer Marketing & Training" },
+  "meta.about.desc": { ar: "شركة مصرية مسجلة تعمل مع شركات في السعودية والإمارات ومصر على حضورها في السوق وقدرتها الداخلية على التنفيذ.", en: "A registered Egyptian company working with businesses in Saudi Arabia, the UAE and Egypt on market presence and internal delivery." },
+  "meta.faq.title": { ar: "الأسئلة الشائعة — شركة سفير للتسويق والتدريب", en: "FAQ — Safeer Marketing & Training" },
+  "meta.faq.desc": { ar: "أسئلة تتكرر قبل بدء التعاون: الفرق بين الركيزتين، من نعمل معه، وكيف يبدأ التعاون.", en: "The questions that come up before we start: the two pillars, who we work with, and how a project begins." },
+  "meta.contact.title": { ar: "تواصل — شركة سفير للتسويق والتدريب", en: "Contact — Safeer Marketing & Training" },
+  "meta.contact.desc": { ar: "احجز استشارة مع شركة سفير: نموذج التواصل، البريد، الهاتف، والعنوان في الدقي، الجيزة.", en: "Book a consultation with Safeer: contact form, email, phone and our office in Dokki, Giza." },
+
+  /* ---------- navigation between pages ---------- */
+  "crumb.home": { ar: "الرئيسية", en: "Home" },
+  "nav.7": { ar: "تواصل", en: "Contact" },
+
+  /* ---------- page heads and in-page links ---------- */
+  "services.lead": { ar: "ركيزتان تعملان معًا: حضورك في السوق، وقدرتك الداخلية على التنفيذ. كل خدمة لها مخرج واضح، ويُقاس أثرها بالنتيجة.", en: "Two pillars working together: your presence in the market and your internal ability to deliver. Every service has a clear output and is measured by its result." },
+  "services.all": { ar: "عرض كل الخدمات", en: "See all services" },
+  "services.method": { ar: "منهجيتنا في أربع خطوات", en: "Our method in four steps" },
+  "home.svcLabel": { ar: "الخدمات التسع", en: "Nine services" },
+  "work.lead": { ar: "نماذج من نوع العمل الذي نأخذه، بوصف القطاع دون أسماء عملاء.", en: "Samples of the kind of work we take on, described by sector rather than by client name." },
+  "work.more": { ar: "عرض الأعمال", en: "See the work" },
+  "about.lead": { ar: "شركة تعمل على جانبي الشركة: حضورها في السوق، وقدرتها الداخلية على التنفيذ.", en: "A company that works on both sides of a business: how it shows up in the market, and how it delivers from the inside." },
+  "faq.lead": { ar: "الأسئلة التي تتكرر قبل بدء التعاون، بإجابات مختصرة.", en: "The questions that come up before we start, answered briefly." },
+  "faq.more": { ar: "لم تجد إجابتك؟", en: "Didn't find your answer?" },
+  "faq.moreLink": { ar: "اكتب لنا", en: "Write to us" },
+  "contact.details": { ar: "بيانات التواصل", en: "Contact details" },
+  "contact.hoursK": { ar: "ساعات العمل", en: "Working hours" },
+
+  /* ---------- closing call to action ---------- */
+  "cta.h2": { ar: "جاهز للخطوة التالية؟", en: "Ready for the next step?" },
+  "cta.p": { ar: "استشارة أولى نراجع فيها الوضع الحالي ونحدد الأولوية، دون التزام.", en: "A first consultation to review where you are and agree the priority, with no commitment." },
+  "cta.b1": { ar: "احجز استشارة", en: "Book a consultation" },
+  "cta.b2": { ar: "راسلنا عبر البريد", en: "Email us" }
 });
