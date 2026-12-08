@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Safeer — THEME TOKENS  (the one file to edit for colour, radius, type)
+
+   Every colour, surface, radius, shadow and font on the site comes from a
+   custom property defined here. style.css never hardcodes a colour.
+
+   Two independent switches, both set as attributes on <html>:
+
+     data-mode     "dark" (default) | "light"
+     data-palette  "violet" (default) | "ocean" | "emerald" | "sunset"
+
+   So a dashboard only has to write, for example:
+
+     <html lang="ar" dir="rtl" data-mode="light" data-palette="emerald">
+
+   The same two values can be set at runtime from the console or a dashboard:
+
+     Safeer.setTheme({ mode: 'light', palette: 'ocean' })
+
+   ...or by URL while reviewing the design:  ?mode=light&palette=ocean
+
+   To add a palette, copy a [data-palette="..."] block and change the nine
+   accent values. Nothing else in the CSS needs to change: every tint,
+   border and gradient on the page is mixed from these nine colours.
+   ========================================================================== */
+
+/* ---------- 1. Defaults: dark mode, brand violet ---------- */
+:root{
+  /* accent palette — brand defaults */
+  --violet:#7C3AED;         /* Electric Violet  */
+  --violet-soft:#A78BFA;    /* lighter accent, used on dark */
+  --violet-tint:#C4B5FD;    /* accent for small text on dark */
+  --magenta:#C026D3;        /* Magenta */
+  --magenta-tint:#F0ABFC;
+  --orange:#FF6B00;         /* Neon Sunset */
+  --orange-tint:#FDBA74;
+  --burnt:#EA580C;          /* Deep Burnt */
+  --amber:#FBBF24;
+  --amber-tint:#FDE68A;
+  --ok:#34D399;             /* status green */
+
+  /* surfaces, darkest to lightest */
+  --bg:#0B0E14;             /* Obsidian Carbon — page */
+  --s-0:#0B0E14;            /* page / deepest */
+  --s-1:#0E1119;            /* cards */
+  --s-2:#12151D;            /* raised cards */
+  --s-3:#151A24;            /* panels */
+  --s-deep:#0D1018;         /* gradient stops */
+  --s-tint-1:#141026;       /* violet-tinted stop */
+  --s-tint-2:#1A0F14;       /* warm-tinted stop */
+
+  /* type */
+  --ink:#F6F6FB;
+  --ink-strong:#FFFFFF;
+  --muted:#A2A7B8;
+  --muted-2:#7C8296;
+
+  /* translucent bases */
+  --fg:#FFFFFF;             /* base for every tint and hairline */
+  --on-accent:#FFFFFF;      /* text on a filled accent button */
+  --media-ink:#FFFFFF;      /* text on the dark video / poster surfaces */
+  --on-cta:#F6F6FB;         /* text on the closing CTA card */
+  --on-cta-muted:#A2A7B8;
+  --on-cta-line:var(--line-2);
+
+  /* media surfaces: the video poster, the course thumbnails, the showreel
+     and the player modal. They stay dark in BOTH modes, so the artwork and
+     the play controls read the same on a light page as on a dark one.
+     These are deliberately not overridden by the light block below. */
+  --media-1:#141026;
+  --media-2:#0D1018;
+  --media-3:#1A0F14;
+  --media-muted:#A2A7B8;
+  --media-scrim:color-mix(in srgb, #0B0E14 92%, transparent);
+  --media-scrim-soft:color-mix(in srgb, #0B0E14 62%, transparent);
+
+  /* a QR code is always dark modules on white, whatever the page theme */
+  --qr-ink:#0B0E14;
+  --qr-paper:#FFFFFF;
+
+  /* small inset chips (the countdown boxes on the pricing ticket) */
+  --chip-bg:color-mix(in srgb, #000 34%, transparent);
+
+  /* the closing CTA card: accent washes over the page surface */
+  --cta-surface:
+    radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--violet) 45%, transparent), transparent 55%),
+    radial-gradient(120% 140% at 85% 100%, color-mix(in srgb, var(--orange) 40%, transparent), transparent 55%),
+    var(--s-1);
+
+  /* lines, glass, scrims */
+  --line:color-mix(in srgb, var(--fg) 9%, transparent);
+  --line-2:color-mix(in srgb, var(--fg) 14%, transparent);
+  --glass:color-mix(in srgb, var(--fg) 3.5%, transparent);
+  --scrim:color-mix(in srgb, var(--bg) 72%, transparent);
+
+  /* brand gradients */
+  --grad:linear-gradient(100deg,var(--violet) 0%,var(--magenta) 46%,var(--orange) 100%);
+  --grad-soft:linear-gradient(100deg,
+      color-mix(in srgb, var(--violet) 55%, transparent),
+      color-mix(in srgb, var(--magenta) 45%, transparent),
+      color-mix(in srgb, var(--orange) 55%, transparent));
+
+  /* page atmosphere (fixed glows behind everything) */
+  --atmos:
+    radial-gradient(900px 520px at 88% -6%, color-mix(in srgb, var(--violet) 30%, transparent), transparent 62%),
+    radial-gradient(760px 460px at 6% 8%, color-mix(in srgb, var(--magenta) 16%, transparent), transparent 65%),
+    radial-gradient(900px 600px at 50% 108%, color-mix(in srgb, var(--orange) 16%, transparent), transparent 62%),
+    var(--bg);
+  --grid-line:color-mix(in srgb, var(--fg) 2.8%, transparent);
+  --grid-opacity:.5;
+
+  /* radii */
+  --r-xs:8px;
+  --r-sm:14px;
+  --r-md:20px;
+  --r-lg:28px;
+  --r-pill:999px;
+
+  /* elevation */
+  --shadow:0 40px 90px -50px color-mix(in srgb, var(--violet) 85%, transparent);
+  --shadow-orange:0 30px 80px -50px color-mix(in srgb, var(--orange) 75%, transparent);
+  --shadow-ink:0 60px 100px -60px #000;
+
+  /* type */
+  --font-head:'Cairo',sans-serif;
+  --font-body:'PlexArabic','Jakarta',system-ui,sans-serif;
+  --font-latin:'Jakarta',sans-serif;
+  --font-mono:'Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+
+  /* layout */
+  --ease:cubic-bezier(.22,.68,.2,1);
+  --maxw:1240px;
+}
+
+/* ---------- 2. Palettes ---------- */
+[data-palette="violet"]{
+  --violet:#7C3AED; --violet-soft:#A78BFA; --violet-tint:#C4B5FD;
+  --magenta:#C026D3; --magenta-tint:#F0ABFC;
+  --orange:#FF6B00; --orange-tint:#FDBA74; --burnt:#EA580C;
+  --amber:#FBBF24; --amber-tint:#FDE68A;
+}
+
+/* deep blue → teal: cooler, more corporate */
+[data-palette="ocean"]{
+  --violet:#2563EB; --violet-soft:#93C5FD; --violet-tint:#BFDBFE;
+  --magenta:#0EA5E9; --magenta-tint:#BAE6FD;
+  --orange:#14B8A6; --orange-tint:#99F6E4; --burnt:#0D9488;
+  --amber:#FBBF24; --amber-tint:#FDE68A;
+}
+
+/* green → lime: growth / sustainability angle */
+[data-palette="emerald"]{
+  --violet:#059669; --violet-soft:#6EE7B7; --violet-tint:#A7F3D0;
+  --magenta:#10B981; --magenta-tint:#A7F3D0;
+  --orange:#84CC16; --orange-tint:#D9F99D; --burnt:#4D7C0F;
+  --amber:#FBBF24; --amber-tint:#FDE68A;
+}
+
+/* amber → rose: warmer, event / campaign feel */
+[data-palette="sunset"]{
+  --violet:#EA580C; --violet-soft:#FDBA74; --violet-tint:#FED7AA;
+  --magenta:#E11D48; --magenta-tint:#FECDD3;
+  --orange:#F59E0B; --orange-tint:#FDE68A; --burnt:#B45309;
+  --amber:#FBBF24; --amber-tint:#FEF3C7;
+}
+
+/* ---------- 3. Light mode ---------- */
+[data-mode="light"]{
+  --bg:#F5F5FA;
+  --s-0:#F5F5FA;
+  --s-1:#FFFFFF;
+  --s-2:#FFFFFF;
+  --s-3:#EEEFF6;
+  --s-deep:#F8F8FC;
+  --s-tint-1:#F1EDFB;
+  --s-tint-2:#FDF2EC;
+
+  --ink:#14161F;
+  --ink-strong:#0B0E14;
+  --muted:#565D71;
+  --muted-2:#767D91;
+
+  --fg:#0B0E14;             /* hairlines and tints flip to ink */
+  --on-accent:#FFFFFF;
+  --media-ink:#FFFFFF;      /* the video poster stays dark in both modes */
+  --on-cta:#FFFFFF;         /* the CTA wash is deeper here, so white type */
+  --on-cta-muted:color-mix(in srgb, #FFFFFF 80%, transparent);
+  --on-cta-line:color-mix(in srgb, #FFFFFF 42%, transparent);
+  --chip-bg:color-mix(in srgb, #0B0E14 7%, transparent);
+
+  /* the CTA needs a deeper wash on a white page for white type to hold up */
+  --cta-surface:
+    radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--violet) 88%, transparent), transparent 62%),
+    radial-gradient(120% 140% at 85% 100%, color-mix(in srgb, var(--orange) 82%, transparent), transparent 62%),
+    color-mix(in srgb, var(--violet) 55%, #0B0E14);
+
+  --line:color-mix(in srgb, var(--fg) 12%, transparent);
+  --line-2:color-mix(in srgb, var(--fg) 18%, transparent);
+  --glass:color-mix(in srgb, var(--fg) 4%, transparent);
+  --scrim:color-mix(in srgb, #FFFFFF 78%, transparent);
+
+  /* accents need a touch more depth on white */
+  --violet-soft:color-mix(in srgb, var(--violet) 78%, #0B0E14);
+  --violet-tint:color-mix(in srgb, var(--violet) 82%, #0B0E14);
+  --orange-tint:color-mix(in srgb, var(--orange) 72%, #0B0E14);
+  --magenta-tint:color-mix(in srgb, var(--magenta) 78%, #0B0E14);
+  --amber-tint:color-mix(in srgb, var(--amber) 62%, #0B0E14);
+
+  --atmos:
+    radial-gradient(900px 520px at 88% -6%, color-mix(in srgb, var(--violet) 13%, transparent), transparent 62%),
+    radial-gradient(760px 460px at 6% 8%, color-mix(in srgb, var(--magenta) 9%, transparent), transparent 65%),
+    radial-gradient(900px 600px at 50% 108%, color-mix(in srgb, var(--orange) 11%, transparent), transparent 62%),
+    var(--bg);
+  --grid-line:color-mix(in srgb, var(--fg) 5%, transparent);
+  --grid-opacity:.35;
+
+  --shadow:0 30px 70px -46px color-mix(in srgb, var(--violet) 55%, transparent);
+  --shadow-orange:0 26px 60px -44px color-mix(in srgb, var(--orange) 50%, transparent);
+  --shadow-ink:0 40px 80px -50px rgba(11,14,20,.35);
+}
+
+/* ---------- 4. Language typography ---------- */
+/* English runs on Jakarta Sans; Arabic keeps Cairo + IBM Plex Sans Arabic */
+html[lang="en"]{
+  --font-head:'Jakarta',system-ui,sans-serif;
+  --font-body:'Jakarta',system-ui,sans-serif;
+}
